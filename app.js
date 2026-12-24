@@ -116,4 +116,18 @@
       }
     });
   });
+  // layanan: swap the sticky photo as each service row reaches the middle of the screen
+  var svcRows = document.querySelectorAll('.svc2-row');
+  if(svcRows.length && 'IntersectionObserver' in window){
+    var svcImgs = document.querySelectorAll('.svc2-img .ph');
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var i = parseInt(e.target.getAttribute('data-i'), 10);
+          svcImgs.forEach(function(p, k){ p.classList.toggle('on', k === i); });
+        }
+      });
+    }, {rootMargin: '-40% 0px -40% 0px'});
+    svcRows.forEach(function(r){ so.observe(r); });
+  }
 })();
